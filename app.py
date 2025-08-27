@@ -4,7 +4,7 @@ import streamlit as st
 
 # Fungsi untuk load data Excel
 def load_data():
-    file_path = r"E:\project_nisn\data.xlsx"  # ganti sesuai lokasi file
+    file_path = "data.xlsx"  # pakai path relatif
     if not os.path.exists(file_path):
         raise FileNotFoundError(f"File tidak ditemukan: {file_path}")
     
@@ -20,27 +20,8 @@ st.set_page_config(
     layout="centered"
 )
 
-# Style background & font tegas
-st.markdown("""
-<style>
-    body {
-        background-color: #FFF8DC;  /* soft cream */
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-    h1 {
-        font-weight: bold;
-    }
-    .stButton>button {
-        background-color: #28a745;
-        color: white;
-        font-weight: bold;
-        border-radius: 5px;
-    }
-</style>
-""", unsafe_allow_html=True)
-
 # Header dengan logo sejajar
-logo_path = r"E:\project_nisn\logo.png"  # path absolut logo
+logo_path = "logo.png"  # path relatif
 col1, col2 = st.columns([1,5])
 with col1:
     if os.path.exists(logo_path):
